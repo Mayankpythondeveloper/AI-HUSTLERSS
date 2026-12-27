@@ -1,10 +1,70 @@
+'use client';
+import { useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 
 export default function AboutPage() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const sections = document.querySelectorAll('.animate-on-scroll');
+    sections.forEach((sec) => observer.observe(sec));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#030303] text-white font-sans selection:bg-orange-600 selection:text-white overflow-x-hidden relative">
       
+      {/* Scroll Animation Styles */}
+      <style jsx global>{`
+        @keyframes fadeInDown {
+          0% { opacity: 0; transform: translateY(-30px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-top {
+          opacity: 0;
+          animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-left {
+          opacity: 0;
+          transform: translateX(-60px);
+          transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-left.active {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        .animate-right {
+          opacity: 0;
+          transform: translateX(60px);
+          transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-right.active {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        .animate-up {
+          opacity: 0;
+          transform: translateY(40px);
+          transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-up.active {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      `}</style>
+
       {/* Background High-Tech Grid & Glow Effects */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f1f1f12_1px,transparent_1px),linear-gradient(to_bottom,#1f1f1f12_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0"></div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-orange-600/10 blur-[180px] pointer-events-none rounded-full z-0"></div>
@@ -12,10 +72,9 @@ export default function AboutPage() {
       {/* ==========================================
           FLOATING MINIMALIST COMMAND BAR
           ================================---------- */}
-      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-4xl">
+      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-4xl animate-top">
         <header className="flex justify-between items-center px-6 py-3.5 rounded-2xl bg-neutral-950/80 backdrop-blur-2xl border border-neutral-800/80 shadow-[0_0_40px_rgba(255,87,34,0.15)] transition-all duration-300 hover:border-orange-500/40">
           
-          {/* Logo & Brand */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative overflow-hidden rounded-xl p-0.5 bg-gradient-to-br from-orange-500 to-neutral-800 shadow-[0_0_15px_rgba(255,87,34,0.4)]">
               <Image 
@@ -31,13 +90,11 @@ export default function AboutPage() {
             </span>
           </Link>
 
-          {/* Minimalist Command Status / Pill */}
           <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-xs font-mono text-neutral-400 shadow-inner">
             <span className="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
-            <span className="text-orange-400 font-bold">SECURE_NODE</span> // ABOUT_SYS
+            <span className="text-orange-400 font-bold">SECURE_MODE</span>
           </div>
 
-          {/* Action Button */}
           <Link 
             href="/" 
             className="bg-orange-600 hover:bg-orange-500 text-white px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(255,87,34,0.4)] hover:scale-105 border border-orange-500/30"
@@ -48,16 +105,14 @@ export default function AboutPage() {
       </div>
 
       {/* ==========================================
-          HERO SECTION: WHO WE ARE
+          HERO SECTION: WHO WE ARE (Left Slide)
           ================================---------- */}
-      <section className="max-w-6xl mx-auto px-6 pt-44 pb-20 relative z-10">
-        
+      <section className="max-w-6xl mx-auto px-6 pt-44 pb-20 relative z-10 animate-on-scroll animate-left">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-xs uppercase tracking-widest mb-6 shadow-[0_0_20px_rgba(255,87,34,0.15)]">
           <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
           System Origin & Mission
         </div>
 
-        {/* Updated Heading: Font size reduced and style changed for a cleaner, modern look */}
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-normal leading-[1.2] max-w-4xl text-neutral-200">
           Architecting the future of human execution through autonomous <span className="text-orange-500 font-black drop-shadow-[0_0_20px_rgba(255,87,34,0.4)]">AI</span> systems.
         </h1>
@@ -83,9 +138,9 @@ export default function AboutPage() {
       </section>
 
       {/* ==========================================
-          THE FLAGSHIP NEWSLETTER SECTION
+          THE FLAGSHIP NEWSLETTER SECTION (Right Slide)
           ================================---------- */}
-      <section className="max-w-6xl mx-auto px-6 py-16 relative z-10">
+      <section className="max-w-6xl mx-auto px-6 py-16 relative z-10 animate-on-scroll animate-right">
         <div className="p-10 md:p-14 rounded-[32px] bg-gradient-to-br from-neutral-900/90 via-[#0a0a0a] to-neutral-950 border border-neutral-800/80 relative overflow-hidden shadow-2xl group hover:border-orange-500/50 transition duration-500">
           <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-orange-500/15 blur-[150px] rounded-full pointer-events-none"></div>
           
@@ -117,9 +172,9 @@ export default function AboutPage() {
       </section>
 
       {/* ==========================================
-          CINEMATIC COMMAND CENTER DISPLAY
+          CINEMATIC COMMAND CENTER DISPLAY (Up Animation)
           ================================---------- */}
-      <section className="max-w-7xl mx-auto px-6 py-12 relative z-10">
+      <section className="max-w-7xl mx-auto px-6 py-12 relative z-10 animate-on-scroll animate-up">
         <div className="relative rounded-[32px] overflow-hidden border border-neutral-800/80 shadow-[0_0_50px_rgba(0,0,0,0.9)] bg-neutral-950 group hover:border-orange-500/40 transition duration-500">
           <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-transparent z-10 opacity-90"></div>
           <div className="h-[480px] w-full flex flex-col items-center justify-center relative p-8 text-center">
@@ -143,9 +198,9 @@ export default function AboutPage() {
       </section>
 
       {/* ==========================================
-          LEADERSHIP & OPERATIONS SECTION
+          LEADERSHIP & OPERATIONS SECTION (Left & Right Slide)
           ================================---------- */}
-      <section className="max-w-6xl mx-auto px-6 py-24 relative z-10">
+      <section className="max-w-6xl mx-auto px-6 py-24 relative z-10 animate-on-scroll animate-up">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 border-b border-neutral-800/80 pb-8">
           <div>
             <span className="text-orange-500 font-mono text-xs uppercase tracking-widest">[ Command Structure ]</span>
@@ -161,20 +216,19 @@ export default function AboutPage() {
           
           {/* Founder: Satyendra Mishra */}
           <Link 
-            href="https://www.linkedin.com/in/satyendra-mishra" 
+            href="https://www.linkedin.com/in/satyendra-mishra-44bb161a4?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group space-y-6 bg-gradient-to-b from-neutral-900/80 to-neutral-950/90 p-8 rounded-[32px] border border-neutral-800/80 hover:border-orange-500 transition-all duration-500 block cursor-pointer relative shadow-2xl hover:-translate-y-2 hover:shadow-[0_0_35px_rgba(255,87,34,0.2)]"
+            className="group space-y-6 bg-gradient-to-b from-neutral-900/80 to-neutral-950/90 p-8 rounded-[32px] border border-neutral-800/80 hover:border-orange-500 transition-all duration-500 block cursor-pointer relative shadow-2xl hover:-translate-y-2 hover:shadow-[0_0_35px_rgba(255,87,34,0.2)] animate-on-scroll animate-left"
           >
             <div className="absolute top-6 right-6 bg-neutral-900/90 px-4 py-2 rounded-xl text-xs font-mono text-orange-400 flex items-center gap-1.5 border border-neutral-800 group-hover:bg-orange-600 group-hover:text-white group-hover:border-orange-500 transition z-10 shadow-lg">
               <span>LinkedIn</span> ↗
             </div>
             
-            {/* Image Container */}
             <div className="h-72 w-full bg-neutral-950 rounded-2xl overflow-hidden border border-neutral-800/80 relative flex items-center justify-center">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.1)_0,transparent_70%)]"></div>
               <Image 
-                src="/satyendra.jpeg" 
+                src="/about/about2.png" 
                 alt="Satyendra Mishra" 
                 fill 
                 className="object-cover object-center group-hover:scale-105 transition duration-500"
@@ -195,20 +249,20 @@ export default function AboutPage() {
 
           {/* Co-founder & Operations: Mayank Sahu */}
           <Link 
-            href="https://www.linkedin.com/in/mayank-sahu" 
+            href="https://www.linkedin.com/in/mayank-sahu-222b71423?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group space-y-6 bg-gradient-to-b from-neutral-900/80 to-neutral-950/90 p-8 rounded-[32px] border border-neutral-800/80 hover:border-orange-500 transition-all duration-500 block cursor-pointer relative shadow-2xl hover:-translate-y-2 hover:shadow-[0_0_35px_rgba(255,87,34,0.2)]"
+            className="group space-y-6 bg-gradient-to-b from-neutral-900/80 to-neutral-950/90 p-8 rounded-[32px] border border-neutral-800/80 hover:border-orange-500 transition-all duration-500 block cursor-pointer relative shadow-2xl hover:-translate-y-2 hover:shadow-[0_0_35px_rgba(255,87,34,0.2)] animate-on-scroll animate-right"
           >
             <div className="absolute top-6 right-6 bg-neutral-900/90 px-4 py-2 rounded-xl text-xs font-mono text-orange-400 flex items-center gap-1.5 border border-neutral-800 group-hover:bg-orange-600 group-hover:text-white group-hover:border-orange-500 transition z-10 shadow-lg">
               <span>LinkedIn</span> ↗
             </div>
 
-            {/* Image Container */}
             <div className="h-72 w-full bg-neutral-950 rounded-2xl overflow-hidden border border-neutral-800/80 relative flex items-center justify-center">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.1)_0,transparent_70%)]"></div>
               <Image 
-                src="/about1.jpeg" 
+                src="/about/about1.jpeg" 
+                target="_blank"
                 alt="Mayank Sahu" 
                 fill 
                 className="object-cover object-center group-hover:scale-105 transition duration-500"
@@ -230,7 +284,7 @@ export default function AboutPage() {
         </div>
 
         {/* Philosophy Callout */}
-        <div className="mt-20 p-10 md:p-12 rounded-[32px] bg-gradient-to-r from-neutral-900 via-neutral-950 to-neutral-900 border border-neutral-800/80 text-center relative overflow-hidden shadow-2xl">
+        <div className="mt-20 p-10 md:p-12 rounded-[32px] bg-gradient-to-r from-neutral-900 via-neutral-950 to-neutral-900 border border-neutral-800/80 text-center relative overflow-hidden shadow-2xl animate-on-scroll animate-up">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(249,115,22,0.12)_0,transparent_60%)]"></div>
           <p className="text-xl md:text-2xl font-semibold text-neutral-200 max-w-3xl mx-auto relative z-10 leading-snug">
             "We are a tight-knit core of builders, operators, and digital creators in absolute command of the latest AI tools."
@@ -242,12 +296,11 @@ export default function AboutPage() {
       </section>
 
       {/* ==========================================
-          ATTRACTIVE & FEATURE-RICH FOOTER
+          ATTRACTIVE & FEATURE-RICH FOOTER (Up Animation)
           ================================---------- */}
-      <footer className="border-t border-neutral-800/80 bg-[#020202] pt-20 pb-12 px-6 relative z-10">
+      <footer className="border-t border-neutral-800/80 bg-[#020202] pt-20 pb-12 px-6 relative z-10 animate-on-scroll animate-up">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-neutral-900">
           
-          {/* Col 1: Brand Info */}
           <div className="md:col-span-2 space-y-6">
             <div className="flex items-center gap-3">
               <Image src="/logo.jpeg" alt="Logo" width={36} height={36} className="rounded-xl object-cover border border-orange-500/35 shadow-[0_0_15px_rgba(255,87,34,0.3)]" />
@@ -261,7 +314,6 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Col 2: Quick Links */}
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider text-white mb-6">Navigation</h4>
             <ul className="space-y-3 text-sm text-neutral-400">
@@ -272,7 +324,6 @@ export default function AboutPage() {
             </ul>
           </div>
 
-          {/* Col 3: Legal & Systems */}
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider text-white mb-6">Infrastructure</h4>
             <ul className="space-y-3 text-sm text-neutral-400">
@@ -285,7 +336,6 @@ export default function AboutPage() {
 
         </div>
 
-        {/* Bottom Bar */}
         <div className="max-w-6xl mx-auto mt-12 flex flex-col md:flex-row items-center justify-between text-xs text-neutral-400 gap-6">
           <p>© {new Date().getFullYear()} AI Hustlerss Pro. All rights reserved.</p>
           <div className="flex items-center gap-2 font-mono text-neutral-400">
