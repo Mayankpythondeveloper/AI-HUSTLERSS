@@ -5,10 +5,113 @@ import { ArrowRight, Cpu, Rocket, ShieldCheck, Zap } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import image from "next/image";
 
+const newsletterCategories = [
+  'ALL',
+  'LLMs',
+  'Make Money with AI',
+  'Premium AI Deals',
+  'AI Tools',
+  'AI Jobs',
+  'Prompt Engineering',
+  'AI Researches',
+  'AI Reports',
+  'AI Books',
+  'AI Startups',
+  'Open-Source',
+  'AI Automations',
+  'AI Workflows',
+];
+
+const newsletterItems = [
+  {
+    category: 'AI Workflows',
+    title: 'Mastering Multi-Agent AI Workflows for Solopreneurs',
+    edition: 'Edition #01',
+    date: 'August 2026',
+    summary: 'How to automate 80% of your digital business using autonomous agents.',
+    href: '/newsletter/edition-4',
+    image: '/multiagent2.jpeg',
+  },
+  {
+    category: 'AI Researches',
+    title: 'Coreum Bridge Exploit: 200K XRP Stolen & Price Slips Below $1.',
+    edition: 'Edition #02',
+    date: 'July 2026',
+    summary: 'Copy-paste prompts that scale your content creation and marketing funnels.',
+    href: '/newsletter/edition-3',
+    image: '/Cyber-security.jpeg',
+  },
+  {
+    category: 'AI Tools',
+    title: 'Building Modern Web Apps with Next.js & Tailwind',
+    edition: 'Edition #03',
+    date: 'July 2026',
+    summary: 'A complete architectural blueprint for launching fast developer tools.',
+    href: '/newsletter/edition-2',
+    image: '/nextjs.jpeg',
+  },
+  {
+    category: 'Premium AI Deals',
+    title: 'AI FIRE | SPARK INTRO OFFER | 2026 PERFORMANCE KICKOFF',
+    edition: 'Edition #04',
+    date: 'August 2026',
+    summary: 'The Super Bowl is over, now it’s time for your MVP season. Introducing the "Spark" Tier for a sensitive economic climate.',
+    href: '/newsletter/edition-5',
+    image: '/Edition5.jpeg',
+  },
+  {
+    category: 'Open-Source',
+    title: "🧠 Everyone Says Kimi K3 is 'Open'. I Checked What It Truly Takes to Run It",
+    edition: 'Edition #05',
+    date: 'August 2026',
+    summary: '“Open” sounds simple right? After looking deeper, I found what it truly takes.',
+    href: '/newsletter/edition-6',
+    image: '/kimmik3.jpeg',
+  },
+  {
+    category: 'AI Jobs',
+    title: '📉 "Entry-Level" is Lying to You. Here’s What the AI Job Market Looks Like',
+    edition: 'Edition #06',
+    date: 'August 2026',
+    summary: 'AI split the job market into 2 tracks. Find out where companies are investing now.',
+    href: '/newsletter/edition-7',
+    image: '/aimarket.jpeg',
+  },
+  {
+    category: 'AI Reports',
+    title: '💸 Big Tech’s Hidden $3T AI Bill',
+    edition: 'Edition #07',
+    date: 'August 2026',
+    summary: 'D-DAY ALERT: Live AI Agent Team workshop today!',
+    href: '/newsletter/edition-8',
+    image: '/hiddenaibills.jpeg',
+  },
+  {
+    category: 'Prompt Engineering',
+    title: '🎥 FREE Claude Prompt That AUTO Turns Any Idea Into a VOX-Style Video',
+    edition: 'Edition #08',
+    date: 'August 2026',
+    summary: 'This workflow turns one idea into a Vox-style animated video using 4 tools easily.',
+    href: '/newsletter/edition-9',
+    image: '/flow2.jpeg',
+  },
+  {
+    category: 'LLMs',
+    title: '🚀 ChatGPT Just Got a New Superpower? (Computer History & More Updates)',
+    edition: 'Edition #09',
+    date: 'August 2026',
+    summary: 'For years, ChatGPT lived inside a chat box. New updates give users full control.',
+    href: '/newsletter/edition-10',
+    image: '/chatgptupdate2.jpeg',
+  },
+];
+
 export default function Home() {
   const [introDone, setIntroDone] = useState(false);
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState('ALL');
   
   const [titleCount, setTitleCount] = useState(0);
   const [subtitleCount, setSubtitleCount] = useState(0);
@@ -47,6 +150,33 @@ const handleSubscribe = async (e) => {
 
   const mainText = "AI HUSTLERSS";
   const subText = "AUTONOMOUS AI NEWSLETTER ⚡ 2026";
+  const hasActiveFilters = searchQuery.trim().length > 0 || activeCategory !== 'ALL';
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const filteredNewsletterItems = newsletterItems.filter((item) => {
+    const matchesCategory = activeCategory === 'ALL' || item.category.toLowerCase() === activeCategory.toLowerCase();
+    const searchableText = [item.title, item.edition, item.date, item.summary, item.category]
+      .join(' ')
+      .toLowerCase();
+
+    return matchesCategory && searchableText.includes(normalizedSearch);
+  });
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setActiveCategory('ALL');
+  };
+
+  const handleSearchKeyDown = (e) => {
+  if (e.key !== 'Enter') return;
+
+  const normalized = searchQuery.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (normalized === 'ai hustlerss' || normalized === 'ai hustlers' || normalized=== 'ai community' || normalized === 'ai resources' || normalized === 'resources' ) {
+    e.preventDefault();
+    const freshUrl = `https://www.aihustlerss.com/?t=${Date.now()}`;
+    window.open(freshUrl, '_blank', 'noopener,noreferrer');
+    setSearchQuery('');
+  }
+};
 
   useEffect(() => {
     // 1. Type main title letter by letter
@@ -181,14 +311,14 @@ const handleSubscribe = async (e) => {
 
     {/* Desktop Navigation Links */}
     <nav className="hidden md:flex space-x-8 text-sm font-medium text-gray-300">
-      <a href="/newsletters-list" className="hover:text-orange-500 transition-colors">Newsletters</a>
-      <a href="/explore" className="hover:text-orange-500 transition-colors">Archive</a>
+      <a href="/newsletters-list" target="_blank" className="hover:text-orange-500 transition-colors">Newsletters</a>
+      <a href="/about" target="_blank" className="hover:text-orange-500 transition-colors">Archive</a>
       <a href="/resources" target="_blank" className="hover:text-orange-500 transition-colors">Resources</a>
     </nav>
 
     {/* Desktop Subscribe Button */}
     <div className="hidden md:block">
-      <a href="subscribe" target="_blank" className="bg-orange-500 hover:bg-orange-600 text-black font-bold px-5 py-2.5 rounded-full transition-all shadow-[0_0_20px_rgba(255,87,34,0.4)]">
+      <a href="/subscribe" target="_blank" className="bg-orange-500 hover:bg-orange-600 text-black font-bold px-5 py-2.5 rounded-full transition-all shadow-[0_0_20px_rgba(255,87,34,0.4)]">
         Subscribe for free
       </a>
     </div>
@@ -219,7 +349,7 @@ const handleSubscribe = async (e) => {
         Newsletters
       </a>
       <a 
-        href="/explore" 
+        href="/about" 
         onClick={() => setMobileMenuOpen(false)}
         className="text-gray-300 hover:text-orange-500 font-medium text-base py-2 border-b border-white/5"
       >
@@ -227,7 +357,6 @@ const handleSubscribe = async (e) => {
       </a>
       <a 
         href="/resources" 
-        target="_blank"
         onClick={() => setMobileMenuOpen(false)}
         className="text-gray-300 hover:text-orange-500 font-medium text-base py-2 border-b border-white/5"
       >
@@ -235,7 +364,7 @@ const handleSubscribe = async (e) => {
       </a>
       <div className="pt-2">
         <a 
-          href="subscribe" 
+          href="/subscribe" 
           target="_blank"
           onClick={() => setMobileMenuOpen(false)}
           className="block text-center bg-orange-500 hover:bg-orange-600 text-black font-bold px-5 py-3 rounded-full transition-all shadow-[0_0_20px_rgba(255,87,34,0.4)]"
@@ -246,17 +375,108 @@ const handleSubscribe = async (e) => {
     </div>
   )}
 </header>
-      
+
 
       {/* HERO SECTION WITH BEEHIIV EMBED CONTAINER */}
-<section className="pt-24 pb-20 md:pt-36 md:pb-32 px-6 relative overflow-hidden bg-black">
-  
-  {/* 1. AI Watermark Removed (Background Logo Watermark Div Commented Out) */}
-  {/* 
-  <div className="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none z-0">
-    <img src="/logo.jpeg" alt="Watermark" className="w-[1100px] h-auto object-contain blur-[2px]" />
+<section className="relative isolate pt-24 pb-20 md:pt-36 md:pb-32 px-6 overflow-hidden bg-black">
+  <style
+    dangerouslySetInnerHTML={{
+      __html: `
+        .hero-cosmos-layer {
+          position: absolute;
+          inset: 0;
+          background-repeat: repeat;
+          will-change: transform, opacity;
+        }
+        .hero-cosmos-dust {
+          background-image:
+            radial-gradient(0.9px 0.9px at 18px 26px, rgba(255, 255, 255, 0.8), transparent),
+            radial-gradient(0.9px 0.9px at 112px 74px, rgba(255, 237, 213, 0.72), transparent),
+            radial-gradient(1px 1px at 196px 38px, rgba(255, 255, 255, 0.65), transparent),
+            radial-gradient(0.9px 0.9px at 64px 158px, rgba(253, 186, 116, 0.7), transparent),
+            radial-gradient(0.9px 0.9px at 148px 188px, rgba(255, 255, 255, 0.6), transparent);
+          background-size: 210px 210px;
+          animation: heroCosmosDrift 55s linear infinite, heroCosmosTwinkle 6s ease-in-out infinite;
+        }
+        .hero-cosmos-mid {
+          background-image:
+            radial-gradient(circle at 46px 88px, rgba(255, 255, 255, 0.92) 0 1px, rgba(255, 255, 255, 0.14) 2.2px, transparent 3.4px),
+            radial-gradient(circle at 178px 132px, rgba(253, 186, 116, 0.9) 0 1.1px, rgba(255, 87, 34, 0.2) 2.6px, transparent 4px),
+            radial-gradient(circle at 248px 54px, rgba(255, 255, 255, 0.88) 0 0.95px, rgba(255, 237, 213, 0.12) 2px, transparent 3.2px);
+          background-size: 310px 310px;
+          filter: drop-shadow(0 0 2px rgba(251, 146, 60, 0.35));
+          animation: heroCosmosDrift 36s linear infinite, heroCosmosTwinkle 4.2s ease-in-out infinite;
+        }
+        .hero-cosmos-bright {
+          background-image:
+            radial-gradient(circle at 96px 118px, rgba(255, 146, 88, 0.95) 0 1.3px, rgba(255, 87, 34, 0.24) 3.2px, transparent 5.5px),
+            radial-gradient(circle at 264px 76px, rgba(255, 255, 255, 0.98) 0 1.25px, rgba(255, 237, 213, 0.2) 2.8px, transparent 5px);
+          background-size: 420px 420px;
+          filter: drop-shadow(0 0 4px rgba(255, 87, 34, 0.5));
+          animation: heroCosmosDrift 24s linear infinite, heroCosmosTwinkle 3.2s ease-in-out infinite;
+        }
+        .hero-nebula-glow {
+          position: absolute;
+          top: -120px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 680px;
+          height: 360px;
+          border-radius: 9999px;
+          background: radial-gradient(circle, rgba(255, 87, 34, 0.22) 0%, rgba(251, 146, 60, 0.07) 45%, transparent 72%);
+          filter: blur(50px);
+        }
+        .hero-meteor {
+          position: absolute;
+          width: 150px;
+          height: 1.8px;
+          border-radius: 9999px;
+          background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(253, 186, 116, 0.72) 68%, rgba(255, 255, 255, 1) 100%);
+          box-shadow: 0 0 10px rgba(255, 120, 50, 0.85);
+          opacity: 0;
+          transform: rotate(32deg);
+          animation: heroMeteorFall 6.2s linear infinite;
+        }
+        .hero-meteor-1 { top: 9%; left: 6%; animation-delay: 0.2s; }
+        .hero-meteor-2 { top: 22%; left: 54%; width: 120px; animation-duration: 5.6s; animation-delay: 1.5s; }
+        .hero-meteor-3 { top: 6%; left: 76%; width: 165px; animation-duration: 6.8s; animation-delay: 2.7s; }
+        .hero-meteor-4 { top: 44%; left: 16%; width: 110px; animation-duration: 5.2s; animation-delay: 3.6s; }
+        .hero-meteor-5 { top: 34%; left: 82%; width: 135px; animation-duration: 6.1s; animation-delay: 4.5s; }
+        .hero-meteor-6 { top: 56%; left: 46%; width: 125px; animation-duration: 5.9s; animation-delay: 5.4s; }
+        @keyframes heroCosmosDrift {
+          from { transform: translateY(0px); }
+          to { transform: translateY(-360px); }
+        }
+        @keyframes heroCosmosTwinkle {
+          0%, 100% { opacity: 0.6; }
+          50% { opacity: 1; }
+        }
+        @keyframes heroMeteorFall {
+          0% { transform: translate(-50px, -45px) rotate(32deg); opacity: 0; }
+          5% { opacity: 1; }
+          17% { transform: translate(290px, 180px) rotate(32deg); opacity: 0; }
+          100% { transform: translate(290px, 180px) rotate(32deg); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-cosmos-layer, .hero-meteor { animation: none; }
+        }
+      `,
+    }}
+  />
+
+  <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
+    <div className="hero-nebula-glow" />
+    <div className="hero-cosmos-layer hero-cosmos-dust" />
+    <div className="hero-cosmos-layer hero-cosmos-mid" />
+    <div className="hero-cosmos-layer hero-cosmos-bright" />
+    <div className="hero-meteor hero-meteor-1" />
+    <div className="hero-meteor hero-meteor-2" />
+    <div className="hero-meteor hero-meteor-3" />
+    <div className="hero-meteor hero-meteor-4" />
+    <div className="hero-meteor hero-meteor-5" />
+    <div className="hero-meteor hero-meteor-6" />
+    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent" />
   </div>
-  */}
 
   <div className="max-w-5xl mx-auto text-center relative z-10">
     
@@ -336,39 +556,160 @@ const handleSubscribe = async (e) => {
 
     </div>
   </div>
-</section>    
+</section>
+
+
+
     
-      {/* SLIDING STACK MARQUEE SECTION */}
-      <div style={{ fontSize: '11px', letterSpacing: '1.5px', marginBottom: '15px', fontWeight: 'bold', textAlign: 'center', transition: 'color 0.3s ease-in-out' }}>
-          LEARN, DEPLOY, & SCALE WITH BLEEDING-EDGE PRODUCTION TOOLS
-      </div>
-      <div className="w-full bg-black py-6 border-y border-white/10 overflow-hidden relative">
-        <div className="flex animate-marquee space-x-8 items-center text-gray-300 text-sm font-medium tracking-wide">
-          <div className="flex items-center space-x-8 shrink-0">
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>🔥</span> <span>ChatGPT & GPT-4o</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>⚡</span> <span>Cloud GPU Orchestration</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>🚀</span> <span>Claude 3.7 Sonnet</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>🤖</span> <span>ElevenLabs Voice Agents</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>✨</span> <span>Runway Gen-3 Alpha</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>🌐</span> <span>Manus Autonomous Agents</span></span>
+          {/* SLIDING STACK MARQUEE SECTION — DUAL-ROW COUNTER-SCROLL */}
+<section className="relative isolate w-full bg-black py-14 overflow-hidden">
+  <style
+    dangerouslySetInnerHTML={{
+      __html: `
+        .ai-ticker-row {
+          display: flex;
+          width: max-content;
+          gap: 1.25rem;
+          will-change: transform;
+        }
+        .ai-ticker-left {
+          animation: aiTickerLeft 28s linear infinite;
+        }
+        .ai-ticker-right {
+          animation: aiTickerRight 32s linear infinite;
+        }
+        .ai-ticker-wrapper:hover .ai-ticker-row {
+          animation-play-state: paused;
+        }
+        .ai-stack-card {
+          transition: all 0.25s ease;
+        }
+        .ai-stack-card:hover {
+          transform: translateY(-3px) scale(1.02);
+          border-color: rgba(255, 87, 34, 0.75);
+          background: linear-gradient(135deg, rgba(255, 87, 34, 0.16), rgba(20, 20, 20, 0.95));
+          box-shadow: 0 8px 28px -6px rgba(255, 87, 34, 0.35);
+        }
+        @keyframes aiTickerLeft {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        @keyframes aiTickerRight {
+          from { transform: translateX(-50%); }
+          to { transform: translateX(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ai-ticker-row { animation: none; }
+        }
+      `,
+    }}
+  />
+
+  {/* Ambient Orange Center Glow */}
+  <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-0">
+    <div className="w-[620px] h-[180px] bg-orange-600/15 blur-[95px] rounded-full" />
+  </div>
+
+  {/* Top Label */}
+  <div className="relative z-10 text-center mb-8 px-4">
+    <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] text-orange-400 uppercase bg-white/[0.04] border border-orange-500/25 px-4 py-1.5 rounded-full backdrop-blur-md">
+      <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+      LEARN, DEPLOY, &amp; SCALE WITH BLEEDING-EDGE PRODUCTION TOOLS
+    </span>
+  </div>
+
+  {/* Dual-Row Container */}
+  <div className="ai-ticker-wrapper relative z-10 flex flex-col gap-5 py-6 border-y border-white/10 bg-zinc-950/60 backdrop-blur-sm">
+    {/* Side Edge Fade Masks */}
+    <div className="pointer-events-none absolute inset-y-0 left-0 w-24 md:w-40 bg-gradient-to-r from-black via-black/80 to-transparent z-20" />
+    <div className="pointer-events-none absolute inset-y-0 right-0 w-24 md:w-40 bg-gradient-to-l from-black via-black/80 to-transparent z-20" />
+
+    {/* Row 1: Moves LEFT */}
+    <div className="ai-ticker-row ai-ticker-left">
+      {[
+        { icon: '🔥', name: 'ChatGPT & GPT-4o', tag: 'LLM' },
+        { icon: '⚡', name: 'Cloud GPU Orchestration', tag: 'INFRA' },
+        { icon: '🚀', name: 'Claude 3.7 Sonnet', tag: 'CODING' },
+        { icon: '🤖', name: 'ElevenLabs Voice Agents', tag: 'VOICE' },
+        { icon: '✨', name: 'Runway Gen-3 Alpha', tag: 'VIDEO' },
+        { icon: '🌐', name: 'Manus Autonomous Agents', tag: 'AGENTS' },
+      ]
+        .concat([
+          { icon: '🔥', name: 'ChatGPT & GPT-4o', tag: 'LLM' },
+          { icon: '⚡', name: 'Cloud GPU Orchestration', tag: 'INFRA' },
+          { icon: '🚀', name: 'Claude 3.7 Sonnet', tag: 'CODING' },
+          { icon: '🤖', name: 'ElevenLabs Voice Agents', tag: 'VOICE' },
+          { icon: '✨', name: 'Runway Gen-3 Alpha', tag: 'VIDEO' },
+          { icon: '🌐', name: 'Manus Autonomous Agents', tag: 'AGENTS' },
+        ])
+        .map((tool, i) => (
+          <div
+            key={`r1-${i}`}
+            className="ai-stack-card flex items-center gap-3.5 bg-zinc-900/75 border border-white/10 px-5 py-3 rounded-2xl shrink-0 cursor-default"
+          >
+            <div className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-lg">
+              {tool.icon}
+            </div>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold text-white whitespace-nowrap leading-tight">
+                {tool.name}
+              </span>
+              <span className="text-[10px] font-bold tracking-[0.14em] text-orange-400/90 mt-0.5">
+                {tool.tag}
+              </span>
+            </div>
           </div>
-          <div className="flex items-center space-x-8 shrink-0" aria-hidden="true">
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>🔥</span> <span>ChatGPT & GPT-4o</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>⚡</span> <span>Cloud GPU Orchestration</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>🚀</span> <span>Claude 3.7 Sonnet</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>🤖</span> <span>ElevenLabs Voice Agents</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>✨</span> <span>Runway Gen-3 Alpha</span></span>
-            <span className="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full"><span>🌐</span> <span>Manus Autonomous Agents</span></span>
+        ))}
+    </div>
+
+    {/* Row 2: Moves RIGHT (Opposite Direction) */}
+    <div className="ai-ticker-row ai-ticker-right">
+      {[
+        { icon: '🌐', name: 'Manus Autonomous Agents', tag: 'AGENTS' },
+        { icon: '✨', name: 'Runway Gen-3 Alpha', tag: 'VIDEO' },
+        { icon: '🤖', name: 'ElevenLabs Voice Agents', tag: 'VOICE' },
+        { icon: '🚀', name: 'Claude 3.7 Sonnet', tag: 'CODING' },
+        { icon: '⚡', name: 'Cloud GPU Orchestration', tag: 'INFRA' },
+        { icon: '🔥', name: 'ChatGPT & GPT-4o', tag: 'LLM' },
+      ]
+        .concat([
+          { icon: '🌐', name: 'Manus Autonomous Agents', tag: 'AGENTS' },
+          { icon: '✨', name: 'Runway Gen-3 Alpha', tag: 'VIDEO' },
+          { icon: '🤖', name: 'ElevenLabs Voice Agents', tag: 'VOICE' },
+          { icon: '🚀', name: 'Claude 3.7 Sonnet', tag: 'CODING' },
+          { icon: '⚡', name: 'Cloud GPU Orchestration', tag: 'INFRA' },
+          { icon: '🔥', name: 'ChatGPT & GPT-4o', tag: 'LLM' },
+        ])
+        .map((tool, i) => (
+          <div
+            key={`r2-${i}`}
+            className="ai-stack-card flex items-center gap-3.5 bg-zinc-900/75 border border-white/10 px-5 py-3 rounded-2xl shrink-0 cursor-default"
+          >
+            <div className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-lg">
+              {tool.icon}
+            </div>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold text-white whitespace-nowrap leading-tight">
+                {tool.name}
+              </span>
+              <span className="text-[10px] font-bold tracking-[0.14em] text-orange-400/90 mt-0.5">
+                {tool.tag}
+              </span>
+            </div>
           </div>
-        </div>
-      </div>
+        ))}
+    </div>
+  </div>
+</section>
+    
+     
       
 
       {/* NEWSLETTER ARCHIVE & SUBSCRIPTION SECTION */}
       <section id="tools" className="py-24 px-6 relative">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">The AI Hustlers Newsletter</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Welcome our Newsletter!</h2>
           </div>
 
           
@@ -393,18 +734,33 @@ const handleSubscribe = async (e) => {
                     </svg>
                   </div>
                   <input
-                    type="text"
-                    placeholder="Search posts..."
-                    className="w-full pl-12 pr-4 py-3.5 bg-gray-900/80 border border-white/10 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/50 transition-all shadow-inner text-sm md:text-base"
-                  />
+  type="text"
+  placeholder="Search posts... (type 'ai hustlerss' + Enter)"
+  value={searchQuery}
+  onChange={(event) => setSearchQuery(event.target.value)}
+  onKeyDown={handleSearchKeyDown}
+  className="w-full pl-12 pr-32 py-3.5 bg-gray-900/80 border border-white/10 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/50 transition-all shadow-inner text-sm md:text-base"
+/>
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      onClick={resetFilters}
+                      className="absolute inset-y-0 right-4 my-auto h-fit text-xs font-medium text-orange-400 hover:text-orange-300"
+                    >
+                      Clear filters
+                    </button>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap gap-2.5">
-                  {['All', 'LLMs', 'Make Money with AI', 'Premium AI Deals', 'AI Tools', 'AI Jobs', 'Prompt Engineering', 'AI Researches', 'AI Reports', 'AI Books', 'AI Startups', 'Open-Source', 'AI Automations', 'AI Workflows'].map((tag, index) => (
+                  {newsletterCategories.map((tag) => (
                     <button
-                      key={index}
+                      key={tag}
+                      type="button"
+                      onClick={() => setActiveCategory(tag)}
+                      aria-pressed={activeCategory === tag}
                       className={`px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition-all duration-200 border ${
-                        index === 0 
+                        activeCategory === tag
                           ? 'bg-orange-600 border-orange-500 text-white shadow-lg shadow-orange-600/20' 
                           : 'bg-gray-900/60 border-white/10 text-gray-300 hover:border-orange-500/40 hover:text-white hover:bg-gray-900'
                       }`}
@@ -418,143 +774,35 @@ const handleSubscribe = async (e) => {
 
             <div className="space-y-4">       
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px', marginTop: '20px' }}>
-                
-                {/* Newsletter Item 1 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/multiagent2.jpeg" alt="Edition 01" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #01 • August 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>Mastering Multi-Agent AI Workflows for Solopreneurs</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>How to automate 80% of your digital business using autonomous agents.</p>
+                {filteredNewsletterItems.map((item) => (
+                  <div key={item.href} style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
+                      <img src={item.image} alt={item.edition} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
-                    <a href="/newsletter/edition-4" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
-                  </div>
-                </div>
-
-                {/* Newsletter Item 2 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/Cyber-security.jpeg" alt="Edition 02" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #02 • July 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>Coreum Bridge Exploit: 200K XRP Stolen & Price Slips Below $1.</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>Copy-paste prompts that scale your content creation and marketing funnels.</p>
+                    <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
+                      <div>
+                        <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>{item.edition} • {item.date}</span>
+                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>{item.title}</h4>
+                        <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>{item.summary}</p>
+                      </div>
+                      <a href={item.href} style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
                     </div>
-                    <a href="/newsletter/edition-3" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
                   </div>
-                </div>
-
-                {/* Newsletter Item 3 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/nextjs.jpeg" alt="Edition 03" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #03 • July 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>Building Modern Web Apps with Next.js & Tailwind</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>A complete architectural blueprint for launching fast developer tools.</p>
-                    </div>
-                    <a href="/newsletter/edition-2" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
-                  </div>
-                </div>
-
-                {/* Newsletter Item 4 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/Edition5.jpeg" alt="Edition 04" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #04 • August 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>AI FIRE | SPARK INTRO OFFER | 2026 PERFORMANCE KICKOFF</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>The Super Bowl is over, now it's time for your MVP season. Introducing the "Spark" Tier for a sensitive economic climate.</p>
-                    </div>
-                    <a href="/newsletter/edition-5" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
-                  </div>
-                </div>
-
-                {/* Newsletter Item 5 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/kimmik3.jpeg" alt="Edition 05" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #05 • August 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>🧠 Everyone Says Kimi K3 is 'Open'. I Checked What It Truly Takes to Run It</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>“Open” sounds simple right? After looking deeper, I found what it truly takes.</p>
-                    </div>
-                    <a href="/newsletter/edition-6" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
-                  </div>
-                </div>
-
-                {/* Newsletter Item 6 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/aimarket.jpeg" alt="Edition 06" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #06 • August 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>📉 "Entry-Level" is Lying to You. Here's What the AI Job Market Looks Like</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>AI split the job market into 2 tracks. Find out where companies are investing now.</p>
-                    </div>
-                    <a href="/newsletter/edition-7" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
-                  </div>
-                </div>
-
-                {/* Newsletter Item 7 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/hiddenaibills.jpeg" alt="Edition 07" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #07 • August 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>💸 Big Tech’s Hidden $3T AI Bill</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>D-DAY ALERT: Live AI Agent Team workshop today!</p>
-                    </div>
-                    <a href="/newsletter/edition-8" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
-                  </div>
-                </div>
-
-                {/* Newsletter Item 8 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/flow2.jpeg" alt="Edition 08" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #08 • August 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>🎥 FREE Claude Prompt That AUTO Turns Any Idea Into a VOX-Style Video</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>This workflow turns one idea into a Vox-style animated video using 4 tools easily.</p>
-                    </div>
-                    <a href="/newsletter/edition-9" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
-                  </div>
-                </div>
-
-                {/* Newsletter Item 9 */}
-                <div style={{ backgroundColor: 'var(--card-bg, #ffffff)', border: 'var(--card-border, 1px solid rgba(15, 23, 42, 0.08))', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--soft-shadow, 0 4px 12px rgba(15, 23, 42, 0.06))', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ width: '100%', height: '160px', backgroundColor: '#0f172a', position: 'relative' }}>
-                    <img src="/chatgptupdate2.jpeg" alt="Edition 09" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
-                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#ff5722', fontWeight: 'bold', textTransform: 'uppercase' }}>Edition #09 • August 2026</span>
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-color)', margin: '8px 0' }}>🚀 ChatGPT Just Got a New Superpower? (Computer History & More Updates)</h4>
-                      <p style={{ fontSize: '13px', color: 'var(--text-color)', opacity: 0.8 }}>For years, ChatGPT lived inside a chat box. New updates give users full control.</p>
-                    </div>
-                    <a href="/newsletter/edition-10" style={{ display: 'inline-block', marginTop: '16px', padding: '8px 16px', backgroundColor: 'rgba(255, 87, 34, 0.1)', color: '#ff5722', borderRadius: '8px', fontSize: '13px', fontWeight: '600', textDecoration: 'none', width: 'fit-content' }}>Read Issue →</a>
-                  </div>
-                </div>
-
+                ))}
               </div>
+              {filteredNewsletterItems.length === 0 && (
+                <div className="mt-6 rounded-2xl border border-white/10 bg-gray-900/60 px-6 py-12 text-center">
+                  <h3 className="text-lg font-semibold text-white">No editions found</h3>
+                  <p className="mt-2 text-sm text-gray-400">Try another search or category.</p>
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="mt-5 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
+                  >
+                    Reset filters
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -594,7 +842,7 @@ const handleSubscribe = async (e) => {
         a: "You can scroll up to the 'Newsletters Archive' section on this page to explore all past issues covering LLMs, multi-agent systems, security alerts, and tech breakdowns."
       },
       {
-        q: "Can I collaborate or partner with AI Hustlers?",
+        q: "Can I collaborate or partner with AI Hustlerss?",
         a: "Absolutely! If you're building an AI tool, startup, or want to sponsor an edition, you can connect with us via our LinkedIn page or reach out directly through our channels."
       }
     ].map((faq, index) => (
@@ -622,8 +870,33 @@ const handleSubscribe = async (e) => {
 
 
       {/* FOOTER */}
-      <footer className="bg-black text-gray-400 py-12 px-6 border-t border-white/10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
+      <footer className="relative isolate overflow-hidden bg-black text-gray-400 py-12 px-6 border-t border-orange-500/20">
+        <style jsx>{`
+          @keyframes footerShine {
+            0% { transform: translateX(-35%); opacity: 0.25; }
+            50% { opacity: 0.8; }
+            100% { transform: translateX(35%); opacity: 0.25; }
+          }
+          @keyframes footerGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.08); }
+          }
+          .footer-shine {
+            animation: footerShine 8s ease-in-out infinite;
+          }
+          .footer-glow {
+            animation: footerGlow 9s ease-in-out infinite;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .footer-shine, .footer-glow { animation: none; }
+          }
+        `}</style>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="footer-glow absolute -top-36 left-[12%] h-72 w-72 rounded-full bg-orange-600/15 blur-[100px]" />
+          <div className="footer-glow absolute -top-40 right-[8%] h-80 w-80 rounded-full bg-amber-500/10 blur-[110px]" />
+          <div className="footer-shine absolute -top-px left-[-35%] h-px w-[170%] bg-gradient-to-r from-transparent via-orange-400/80 to-transparent shadow-[0_0_18px_rgba(255,87,34,0.65)]" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
           
           <div className="flex flex-col items-start space-y-4">
             <img src="/logo.jpeg" alt="AI HUSTLERSS Logo" className="h-12 w-auto object-contain rounded-md" />
@@ -637,7 +910,7 @@ const handleSubscribe = async (e) => {
             <ul className="space-y-2 text-sm">
               <li><a href="#" className="hover:text-white transition-colors">Home</a></li>
               <li><a href="/newsletters-list" className="hover:text-white transition-colors">Newsletter</a></li>
-              <li><a href="/explore" className="hover:text-white transition-colors">About Us</a></li>
+              <li><a href="/about" className="hover:text-white transition-colors">About Us</a></li>
             </ul>
           </div>
 
@@ -670,12 +943,9 @@ const handleSubscribe = async (e) => {
         </div>
 
         {/* Copyright */}
-        <div className="max-w-7xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+        <div className="relative z-10 max-w-7xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
           <p>© 2026 AI Hustlerss. All rights reserved.</p>
           <p className="mt-2 sm:mt-0">
-            <a href="https://www.beehiiv.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-              Powered by beehiiv
-            </a>
           </p>
         </div>
       </footer>
